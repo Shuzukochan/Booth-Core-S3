@@ -1,0 +1,18 @@
+# Router KRT (bên thứ ba, cài riêng: https://github.com/drandyhaas/KiCadRoutingTools)
+tools/krt/
+
+# Python
+__pycache__/
+*.pyc
+
+# KiCad: thiết lập cá nhân, khoá file, backup tự động
+*.kicad_prl
+*.lck
+fp-info-cache
+*-backups/
+\#auto_saved_files\#
+_autosave-*
+
+# Hệ điều hành
+Thumbs.db
+desktop.ini

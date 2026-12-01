@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Booth")(type "KiCad")(uri "${KIPRJMOD}/Booth.kicad_sym")(options "")(descr "Symbol riêng của Booth-Core-S3"))
+)

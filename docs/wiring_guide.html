@@ -1,0 +1,269 @@
+<title>Booth-Core-S3 Wiring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; wiring diagram full width in its own scroller; connector cards in a 2-col grid; questions as a checklist */
+:root{
+  --bg:#f5f7f4; --surface:#ffffff; --ink:#18211c; --muted:#5b675f; --line:#d5ddd6;
+  --mask:#1f5c45; --mask-ink:#e8f2ec; --copper:#b8742f;
+  --w12:#d23a2e; --wgnd:#2a2f2c; --wsig:#2763c4; --wneg:#c27a07; --wusb:#7a4fc0;
+  --warn-bg:#fff4e0; --warn-ink:#7a4b00; --crit-bg:#fde8e6; --crit-ink:#8f1f15; --ok-bg:#e6f3ec; --ok-ink:#1f5c45;
+  --f-text:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201b; --ink:#e6ece7; --muted:#9aa79f; --line:#2c3730;
+  --mask:#2f7a5d; --mask-ink:#e8f2ec; --copper:#d9944f;
+  --w12:#ff6b5e; --wgnd:#b9c2bc; --wsig:#6aa0ff; --wneg:#f0a531; --wusb:#b08cf0;
+  --warn-bg:#3a2c12; --warn-ink:#f5cf86; --crit-bg:#3d1c19; --crit-ink:#ffb4aa; --ok-bg:#16312a; --ok-ink:#9fdcc0;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201b; --ink:#e6ece7; --muted:#9aa79f; --line:#2c3730;
+  --mask:#2f7a5d; --mask-ink:#e8f2ec; --copper:#d9944f;
+  --w12:#ff6b5e; --wgnd:#b9c2bc; --wsig:#6aa0ff; --wneg:#f0a531; --wusb:#b08cf0;
+  --warn-bg:#3a2c12; --warn-ink:#f5cf86; --crit-bg:#3d1c19; --crit-ink:#ffb4aa; --ok-bg:#16312a; --ok-ink:#9fdcc0;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mask)}
+.lede{color:var(--muted);max-width:68ch}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:16px}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;padding:12px}
+.diagram svg{display:block;min-width:820px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:26px;height:4px;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{font-family:var(--f-mono);font-size:.75rem;font-weight:600;background:var(--mask);color:var(--mask-ink);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.where{font-size:.82rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+td.pin{font-family:var(--f-mono);font-weight:600;color:var(--copper);width:3.2em;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.note{font-size:.85rem;color:var(--muted)}
+.callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.callout{border-radius:8px;padding:12px 14px;font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.callout.crit{background:var(--crit-bg);color:var(--crit-ink)}
+.callout.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.callout.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.callout b{font-weight:700}
+.qgroup{display:flex;flex-direction:column;gap:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.q .n{font-family:var(--f-mono);font-weight:600;color:var(--copper);font-variant-numeric:tabular-nums;grid-row:span 3}
+.q .t{font-weight:600}
+.q .why,.q .def{font-size:.86rem;color:var(--muted)}
+.q .def b,.q .why b{color:var(--ink);font-weight:600}
+.pri{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.pri.must{background:var(--crit-bg);color:var(--crit-ink)}
+.pri.nice{background:var(--ok-bg);color:var(--ok-ink)}
+.copybar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+button{font:inherit;font-weight:600;background:var(--mask);color:var(--mask-ink);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+#copyStatus{font-size:.85rem;color:var(--muted)}
+#qtext{width:100%;min-height:8rem;font-family:var(--f-mono);font-size:.8rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+footer{font-size:.8rem;color:var(--muted)}
+/* SVG */
+.s-board{fill:var(--mask)}
+.s-boardtxt{fill:var(--mask-ink);font-family:var(--f-mono);font-size:11px}
+.s-kit{fill:none;stroke:var(--mask-ink);stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}
+.s-term{fill:var(--copper)}
+.s-dev{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.s-devt{fill:var(--ink);font-family:var(--f-text);font-size:13px;font-weight:600}
+.s-devs{fill:var(--muted);font-family:var(--f-text);font-size:11px}
+.s-lbl{fill:var(--ink);font-family:var(--f-mono);font-size:10.5px}
+.s-jl{fill:var(--copper);font-family:var(--f-mono);font-size:12px;font-weight:600}
+.w{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.w12{stroke:var(--w12)}.wg{stroke:var(--wgnd)}.ws{stroke:var(--wsig)}.wn{stroke:var(--wneg)}.wu{stroke:var(--wusb);stroke-width:4}
+.wthick{stroke-width:4.5}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Paradise.booth · Booth-Core-S3 v1.3 · bo 95 × 80 mm</span>
+  <h1>Sơ đồ đấu nối bo điều khiển booth</h1>
+  <p class="lede">Bo nhìn từ mặt trên (mặt có logo), cổng USB của kit ESP32 ở mép phải. Mọi thiết bị đều do ESP32 trên bo điều khiển và cắm vào terminal ở mép bo. Trên bo có in sẵn tên đầu nối và nhãn từng chân.</p>
+</header>
+
+<section>
+  <h2>Tổng quan dây nối</h2>
+  <div class="diagram" role="img" aria-label="Sơ đồ đấu nối: bo ở giữa, màn DWIN và 2 nút ở mép trái, LED khe, đèn đếm ngược và nguồn ở mép dưới, Mac ở mép phải">
+  <svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+    <rect class="s-board" x="262" y="150" width="475" height="400" rx="6"/>
+    <rect class="s-kit" x="425" y="189" width="312" height="149" rx="3"/>
+    <text class="s-boardtxt" x="470" y="260">KIT ESP32-S3 (cắm lên header)</text>
+    <text class="s-boardtxt" x="470" y="276">dây USB-C phía này →</text>
+    <text class="s-boardtxt" x="560" y="470" opacity=".8">Booth-Core-S3</text>
+    <g fill="var(--bg)"><circle cx="279.5" cy="167.5" r="8"/><circle cx="719.5" cy="167.5" r="8"/><circle cx="279.5" cy="532.5" r="8"/><circle cx="719.5" cy="532.5" r="8"/></g>
+
+    <!-- terminals -->
+    <rect class="s-term" x="262" y="196" width="22" height="84"/><text class="s-jl" x="290" y="243">J4</text>
+    <rect class="s-term" x="262" y="293" width="22" height="84"/><text class="s-jl" x="290" y="340">J7</text>
+    <rect class="s-term" x="262" y="391" width="22" height="84"/><text class="s-jl" x="290" y="438">J8</text>
+    <rect class="s-term" x="332" y="528" width="50" height="22"/><text class="s-jl" x="345" y="520">J9</text>
+    <rect class="s-term" x="389" y="528" width="50" height="22"/><text class="s-jl" x="400" y="520">J10</text>
+    <rect class="s-term" x="556" y="528" width="52" height="22"/><text class="s-jl" x="571" y="520">J1</text>
+
+    <!-- DWIN (left top) -->
+    <rect class="s-dev" x="20" y="196" width="170" height="84" rx="6"/>
+    <text class="s-devt" x="34" y="220">Màn DWIN 4"</text>
+    <text class="s-devs" x="34" y="238">cổng 8P 2.0 mm</text>
+    <text class="s-devs" x="34" y="254">gạt UART2 = TTL</text>
+    <path class="w w12" d="M262 209 H190"/>
+    <path class="w wg"  d="M262 228 H190"/>
+    <path class="w ws"  d="M262 247 H190"/>
+    <path class="w ws"  d="M262 266 H190" stroke-dasharray="6 4"/>
+
+    <!-- Buttons -->
+    <rect class="s-dev" x="20" y="293" width="170" height="84" rx="6"/>
+    <text class="s-devt" x="34" y="317">Nút COLOR</text>
+    <text class="s-devs" x="34" y="335">nút nhấn nhả</text>
+    <text class="s-devs" x="34" y="351">có đèn 12 V</text>
+    <path class="w ws"  d="M262 306 H190"/>
+    <path class="w wg"  d="M262 325 H190"/>
+    <path class="w w12" d="M262 344 H190"/>
+    <path class="w wn"  d="M262 363 H190"/>
+    <rect class="s-dev" x="20" y="391" width="170" height="84" rx="6"/>
+    <text class="s-devt" x="34" y="415">Nút B&amp;W</text>
+    <text class="s-devs" x="34" y="433">nút nhấn nhả</text>
+    <text class="s-devs" x="34" y="449">có đèn 12 V</text>
+    <path class="w ws"  d="M262 404 H190"/>
+    <path class="w wg"  d="M262 423 H190"/>
+    <path class="w w12" d="M262 442 H190"/>
+    <path class="w wn"  d="M262 461 H190"/>
+
+    <!-- Slot LED + countdown -->
+    <path class="w w12" d="M348 550 V640"/><path class="w wn" d="M367 550 V640"/>
+    <rect class="s-dev" x="275" y="640" width="130" height="62" rx="6"/>
+    <text class="s-devt" x="289" y="664">LED khe ảnh</text>
+    <text class="s-devs" x="289" y="682">đèn báo kim loại 12V</text>
+    <path class="w w12" d="M405 550 V600 H455 V640"/><path class="w wn" d="M424 550 V588 H474 V640"/>
+    <rect class="s-dev" x="420" y="640" width="140" height="62" rx="6"/>
+    <text class="s-devt" x="434" y="664">Đèn đếm ngược</text>
+    <text class="s-devs" x="434" y="682">XD10-3 12 V, Ø10 mm</text>
+
+    <!-- PSU -->
+    <path class="w w12" d="M570 550 V640"/><path class="w wg" d="M595 550 V640"/>
+    <rect class="s-dev" x="530" y="640" width="160" height="62" rx="6"/>
+    <text class="s-devt" x="544" y="664">Nguồn tổ ong 12 V</text>
+    <text class="s-devs" x="544" y="682">V+ → +12V · V− → GND</text>
+
+    <!-- USB to Mac -->
+    <path class="w wu" d="M737 229 H850"/>
+    <rect class="s-dev" x="850" y="190" width="130" height="78" rx="6"/>
+    <text class="s-devt" x="864" y="214">Mac</text>
+    <text class="s-devs" x="864" y="232">USB-C → cổng "USB"</text>
+    <text class="s-devs" x="864" y="248">của kit (5 V + dữ liệu)</text>
+    <text class="s-lbl" x="750" y="220">USB-C</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--w12)"></i>+12 V</span>
+    <span><i style="background:var(--wgnd)"></i>GND (âm)</span>
+    <span><i style="background:var(--wsig)"></i>Tín hiệu (UART, công tắc nút)</span>
+    <span><i style="background:var(--wneg)"></i>Cực − đèn (ESP bật/tắt)</span>
+    <span><i style="background:var(--wusb)"></i>USB</span>
+  </div>
+</section>
+
+<section>
+  <h2>Chân từng đầu nối</h2>
+  <p class="note">Terminal màn, nút và đèn là loại cắm rút bước 3.81 mm, nguồn vào là loại cắm rút bước 5.08 mm. Dây bắt vít vào đầu cắm rời, rồi cắm đầu đó vào bo.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-h"><h3>Màn DWIN</h3><span class="tag">J4 · 4P 3.81</span></div>
+      <p class="where">Mép trái, trên cùng. Chân 1 ở trên cùng.</p>
+      <table><thead><tr><th>Chân</th><th>In trên bo</th><th>Nối tới chân DWIN</th></tr></thead><tbody>
+        <tr><td class="pin">1</td><td class="mono">12V</td><td><span class="sw" style="background:var(--w12)"></span>VCC</td></tr>
+        <tr><td class="pin">2</td><td class="mono">GND</td><td><span class="sw" style="background:var(--wgnd)"></span>GND</td></tr>
+        <tr><td class="pin">3</td><td class="mono">TX2</td><td><span class="sw" style="background:var(--wsig)"></span>TX2 (màn gửi → bo)</td></tr>
+        <tr><td class="pin">4</td><td class="mono">RX2</td><td><span class="sw" style="background:var(--wsig)"></span>RX2 (bo gửi → màn)</td></tr>
+      </tbody></table>
+      <p class="note">Cổng màn 8P 2.0 mm: VCC, VCC, TX4, TX2, RX2, RX4, GND, GND. TX4/RX4 bỏ trống.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Nút COLOR · Nút B&amp;W</h3><span class="tag">J7 · J8 · 4P 3.81</span></div>
+      <p class="where">Mép trái, dưới J4. J7 (COLOR) ở giữa, J8 (B&amp;W) dưới cùng. Chân 1 ở trên.</p>
+      <table><thead><tr><th>Chân</th><th>In trên bo</th><th>Nối tới trong nút</th></tr></thead><tbody>
+        <tr><td class="pin">1</td><td class="mono">SW</td><td><span class="sw" style="background:var(--wsig)"></span>Công tắc: chân COM</td></tr>
+        <tr><td class="pin">2</td><td class="mono">GND</td><td><span class="sw" style="background:var(--wgnd)"></span>Công tắc: chân NO (thường hở)</td></tr>
+        <tr><td class="pin">3</td><td class="mono">L+</td><td><span class="sw" style="background:var(--w12)"></span>Đèn trong nút, cực +</td></tr>
+        <tr><td class="pin">4</td><td class="mono">L−</td><td><span class="sw" style="background:var(--wneg)"></span>Đèn trong nút, cực −</td></tr>
+      </tbody></table>
+      <p class="note">Hai chân công tắc đổi chỗ cho nhau không sao. Đèn LED trong nút phải đúng cực.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>LED khe ảnh · Đèn đếm ngược</h3><span class="tag">J9 · J10 · 2P 3.81</span></div>
+      <p class="where">Mép dưới, bên trái. J9 (SLOT) trước, J10 (COUNT) sau. Chân 1 bên trái.</p>
+      <table><thead><tr><th>Chân</th><th>In trên bo</th><th>Nối tới</th></tr></thead><tbody>
+        <tr><td class="pin">1</td><td class="mono">+</td><td><span class="sw" style="background:var(--w12)"></span>Cực + của đèn (dây đỏ XD10-3 / cực + đèn tín hiệu kim loại)</td></tr>
+        <tr><td class="pin">2</td><td class="mono">−</td><td><span class="sw" style="background:var(--wneg)"></span>Cực − của đèn (dây còn lại)</td></tr>
+      </tbody></table>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Nguồn 12 V vào</h3><span class="tag">J1 · 2P 5.08</span></div>
+      <p class="where">Mép dưới, bên phải (dưới logo). Chân 1 bên trái.</p>
+      <table><thead><tr><th>Chân</th><th>In trên bo</th><th>Nối tới</th></tr></thead><tbody>
+        <tr><td class="pin">1</td><td class="mono">+12V</td><td><span class="sw" style="background:var(--w12)"></span>V+ tổ ong 12 V</td></tr>
+        <tr><td class="pin">2</td><td class="mono">GND</td><td><span class="sw" style="background:var(--wgnd)"></span>V− tổ ong</td></tr>
+      </tbody></table>
+      <p class="note">Bo dùng tối đa khoảng 1 A từ tổ ong (có cầu chì tự phục hồi 1.1 A trên bo).</p>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Kit ESP32-S3 và Mac</h3><span class="tag">USB-C</span></div>
+      <p class="where">Kit cắm lên 2 hàng header, đầu có cổng USB quay ra mép phải.</p>
+      <table><thead><tr><th>Cổng</th><th>Dùng cho</th></tr></thead><tbody>
+        <tr><td class="pin">USB</td><td><span class="sw" style="background:var(--wusb)"></span>Nối Mac: nguồn 5 V cho kit, gửi phím COLOR/B&amp;W, nhận lệnh từ Mac</td></tr>
+        <tr><td class="pin">UART</td><td>Chỉ dùng khi nạp/debug phần mềm</td></tr>
+      </tbody></table>
+      <p class="note">Cắm kit đúng chiều: ô module "ESP32-S3 WROOM-1" in trên bo nằm phía trái.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Lưu ý khi lắp</h2>
+  <div class="callouts">
+    <div class="callout crit"><b>Gạt công tắc UART2 trên màn DWIN sang TTL.</b> Để ở RS232 thì màn không nói chuyện được với bo.</div>
+    <div class="callout crit"><b>Bo chỉ chạy khi cáp USB nối Mac đang bật.</b> Khi Mac tắt hoặc rút cáp, đèn nút, LED khe và đèn đếm ngược đều tắt. Màn DWIN vẫn sáng vì lấy 12 V trực tiếp.</div>
+    <div class="callout warn"><b>Đèn LED có cực tính.</b> Nối ngược cực + và − thì đèn không sáng (không hỏng bo).</div>
+    <div class="callout ok"><b>Đặt kit xa vỏ kim loại nếu cần Wi-Fi.</b> Phần anten nằm ở đầu trái của kit.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Đã chốt</h2>
+  <div class="grid">
+    <div class="card"><h3>Thiết bị</h3>
+      <table><tbody>
+        <tr><td>Đèn đếm ngược</td><td>XD10-3, 12 V, Ø10 mm, có dây sẵn</td></tr>
+        <tr><td>2 nút COLOR, B&amp;W</td><td>Nút nhấn nhả có đèn 12 V</td></tr>
+        <tr><td>LED khe ảnh</td><td>Đèn tín hiệu kim loại 12 V DC (~20 mA)</td></tr>
+        <tr><td>Đèn chiếu sáng chính</td><td>Bỏ, không nối vào bo</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Điều khiển</h3>
+      <p>ESP32 trên bo đọc 2 nút, bật/tắt đèn trong nút, LED khe, đèn đếm ngược và nói chuyện với màn DWIN. Tiền mặt và Nayax nối thẳng vào Mac qua RS232, không qua bo.</p>
+    </div>
+  </div>
+</section>
+<footer>Booth-Core-S3 v1.3 · bản đã đặt mạch 01/12/2026 · thứ tự chân lấy từ file PCB đã đi dây.</footer>
+</div>
+

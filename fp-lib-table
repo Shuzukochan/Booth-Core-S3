@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Booth")(type "KiCad")(uri "${KIPRJMOD}/Booth.pretty")(options "")(descr "Footprint riêng của Booth-Core-S3"))
+)
