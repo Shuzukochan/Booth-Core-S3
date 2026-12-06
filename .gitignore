@@ -16,3 +16,6 @@ _autosave-*
 # Hệ điều hành
 Thumbs.db
 desktop.ini
+
+# Ghi chú cục bộ cho trợ lý AI (không đưa lên repo)
+CLAUDE.md

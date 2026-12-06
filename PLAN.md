@@ -18,8 +18,6 @@
 >
 > **v1.1 (24/11/2026):** đổi kiến trúc nguồn theo xác nhận của người dùng — tải công suất lấy 12 V thẳng từ tổ ong, bo chỉ đóng/cắt cực âm; bỏ buck 5 V, kit + thanh LED + còi lấy 5 V từ USB của Mac. Chi tiết ở mục 1, 2, 4.1, 4.3, 4.4, 5.
 
-Nguồn gốc: doc "Booth-Core-S3 — Plan thiết kế bo mạch" trên claude.ai. File này là bản chép để làm việc trong thư mục dự án; nếu doc thay đổi thì cập nhật lại file này.
-
 ## 1. Phạm vi và quyết định đã chốt
 
 - **MCU:** kit ESP32-S3-DevKitC-1 **N16R8**, cắm lên bo mẹ qua 2 hàng header cái 1×22 chân, không hàn chết.
