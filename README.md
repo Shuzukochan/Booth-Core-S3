@@ -1,6 +1,10 @@
 <h1 align="center">Booth-Core-S3</h1>
 
 <p align="center">
+  <b>Tiếng Việt</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <b>Bo điều khiển trung tâm cho photobooth Paradise.booth</b><br>
   ESP32-S3 · màn hình DWIN · nút bấm có đèn · 4 ngõ ra 12 V · kết nối USB với máy tính
 </p>
