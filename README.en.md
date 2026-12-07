@@ -155,6 +155,6 @@ Booth-Core-S3/
 
 ## License
 
-The hardware design is released under the [CERN Open Hardware Licence v2 – Permissive](LICENSE).
+Released under the [CERN Open Hardware Licence v2 – Permissive](LICENSE) · © 2026 Shuzukochan
 
 The PARADISO PHOTOBOOTH logo is a trademark of Paradise.booth, and the DWIN datasheet is copyright of its manufacturer — neither is covered by this licence.

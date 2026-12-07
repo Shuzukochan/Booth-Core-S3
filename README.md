@@ -155,6 +155,6 @@ Booth-Core-S3/
 
 ## Giấy phép
 
-Thiết kế phần cứng phát hành theo [CERN Open Hardware Licence v2 – Permissive](LICENSE).
+Phát hành theo [CERN Open Hardware Licence v2 – Permissive](LICENSE) · © 2026 Shuzukochan
 
 Logo PARADISO PHOTOBOOTH là nhãn hiệu của Paradise.booth và datasheet màn DWIN thuộc bản quyền của nhà sản xuất — hai phần này không nằm trong phạm vi giấy phép trên.
