@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/K%C3%ADch%20th%C6%B0%E1%BB%9Bc-95%20%C3%97%2080%20mm-555555" alt="95 x 80 mm">
   <img src="https://img.shields.io/badge/Thi%E1%BA%BFt%20k%E1%BA%BF-KiCad%2010-314CB0?logo=kicad&logoColor=white" alt="KiCad 10">
   <img src="https://img.shields.io/badge/Phi%C3%AAn%20b%E1%BA%A3n-v1.3-orange" alt="v1.3">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--P--2.0-green" alt="CERN-OHL-P-2.0">
 </p>
 
 <p align="center">
@@ -144,5 +145,12 @@ Booth-Core-S3/
 ├── fab/                                    # Gerber, BOM, toạ độ linh kiện
 ├── tools/                                  # Script hỗ trợ thiết kế và kiểm tra
 ├── PLAN.md                                 # Tài liệu thiết kế chi tiết
-└── DMG48480T040_01WTC.pdf                  # Datasheet màn DWIN
+├── DMG48480T040_01WTC.pdf                  # Datasheet màn DWIN
+└── LICENSE
 ```
+
+## Giấy phép
+
+Thiết kế phần cứng phát hành theo [CERN Open Hardware Licence v2 – Permissive](LICENSE).
+
+Logo PARADISO PHOTOBOOTH là nhãn hiệu của Paradise.booth và datasheet màn DWIN thuộc bản quyền của nhà sản xuất — hai phần này không nằm trong phạm vi giấy phép trên.
