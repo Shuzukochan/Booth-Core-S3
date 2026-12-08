@@ -95,7 +95,8 @@ Hướng dẫn đấu dây chi tiết có hình minh hoạ: [`docs/wiring_guide.
 ## Lắp đặt
 
 1. Bắt bo vào tủ bằng 4 trụ đồng M3.
-2. Trên màn DWIN, gạt công tắc cổng **UART2** sang **TTL**.
+2. Trên màn DWIN, chuyển cổng **UART2** sang **TTL**: nối (hàn) cặp pad **ON=TTL** nằm sát cạnh trái con chip 20 chân, như trong ảnh "Hardware interface" của datasheet. Nếu để hở, màn ở chế độ RS232 và không giao tiếp được với ESP32. Kiểm tra: chân TX2 của màn đo được khoảng 5 V khi đang chạy.
+   Đấu dây **cùng tên**: `TX2` trên bo → `TX2` màn, `RX2` → `RX2` (bo đã đảo chéo bên trong).
 3. Đấu các thiết bị vào terminal theo bảng [Kết nối](#kết-nối) — chú ý cực `+` / `−` của các đèn.
 4. Cắm kit ESP32-S3 vào hai hàng header, cổng USB hướng ra mép bo.
 5. Nối cổng **USB** của kit với máy tính, rồi cấp nguồn 12 V vào J1 — LED xanh trên bo sáng báo có nguồn.
@@ -116,6 +117,28 @@ Hướng dẫn đấu dây chi tiết có hình minh hoạ: [`docs/wiring_guide.
 | 12 | Đèn đếm ngược | HIGH = bật, hỗ trợ nhấp nháy / PWM |
 | 13 | Đèn khe ra ảnh | HIGH = bật |
 | 19 / 20 | USB D− / D+ | Kết nối máy tính (USB native) |
+
+## Firmware mẫu & màn DWIN
+
+| Thư mục | Nội dung |
+|---|---|
+| [`firmware/Booth_Core_S3_Test`](firmware/Booth_Core_S3_Test) | Test phần cứng: nút, 4 kênh đèn, PWM, đọc version DWIN (menu qua Serial 115200) |
+| [`firmware/DWIN_Bridge`](firmware/DWIN_Bridge) | Cầu nối USB ↔ UART2 màn DWIN, dùng để nạp ảnh không cần thẻ SD |
+| [`firmware/DWIN_Touch_Logo`](firmware/DWIN_Touch_Logo) | Chạm toàn màn để đổi logo trắng/đen (đọc biến cảm ứng `0x0016`, đổi trang `0x0084`) |
+| [`firmware/DWIN_Logo`](firmware/DWIN_Logo) | Ảnh logo 480×480 và `32.ICL` đã đóng gói |
+
+**Nạp ảnh vào màn qua ESP32 (không cần thẻ SD):**
+
+1. Đóng gói ảnh 480×480 thành file `.ICL` bằng *ICL 批量生成工具* của DWIN (CPU: **T5L1**). Ảnh thứ N là nền của trang N.
+2. Nạp `firmware/DWIN_Bridge` vào kit, đóng Serial Monitor.
+3. Chạy (thay `COM4` bằng cổng của kit):
+
+   ```powershell
+   uv run --with pyserial python tools/dwin_upload.py COM4 --check
+   uv run --with pyserial python tools/dwin_upload.py COM4 firmware/DWIN_Logo/32.ICL --page 0
+   ```
+
+   Mỗi khối 32 KB mất khoảng 13 giây. Ghi vào ID 32 sẽ thay toàn bộ ảnh nền cũ của màn.
 
 ## Hình ảnh
 
@@ -146,8 +169,9 @@ Booth-Core-S3/
 ├── Booth-Core-S3.kicad_pro / _sch / _pcb   # Dự án KiCad 10
 ├── Booth.kicad_sym, Booth.pretty/          # Thư viện riêng (logo)
 ├── docs/                                   # Ảnh, sơ đồ nguyên lý, hướng dẫn đấu dây
+├── firmware/                               # Sketch test, cầu nối DWIN, demo cảm ứng, logo
 ├── fab/                                    # Gerber, BOM, toạ độ linh kiện
-├── tools/                                  # Script hỗ trợ thiết kế và kiểm tra
+├── tools/                                  # Script thiết kế, kiểm tra và nạp ảnh DWIN
 ├── PLAN.md                                 # Tài liệu thiết kế chi tiết
 ├── DMG48480T040_01WTC.pdf                  # Datasheet màn DWIN
 └── LICENSE
