@@ -95,7 +95,8 @@ Illustrated wiring guide: [`docs/wiring_guide.html`](docs/wiring_guide.html) (do
 ## Installation
 
 1. Mount the board in the cabinet with four M3 standoffs.
-2. On the DWIN display, set the **UART2** switch to **TTL**.
+2. On the DWIN display, switch **UART2** to **TTL** by bridging (soldering) the **ON=TTL** pads right next to the left side of the 20-pin chip, as shown in the datasheet's "Hardware interface" photo. Left open, the display stays in RS232 mode and cannot talk to the ESP32. Check: the display's TX2 pin reads about 5 V while running.
+   Wire **same name to same name**: board `TX2` → display `TX2`, `RX2` → `RX2` (the board crosses them internally).
 3. Wire the devices to the terminals as listed in [Connections](#connections) — mind the `+` / `−` of each lamp.
 4. Plug the ESP32-S3 kit into the two header rows, USB port facing the board edge.
 5. Connect the kit's **USB** port to the computer, then apply 12 V to J1 — the green LED shows power.
@@ -116,6 +117,28 @@ Illustrated wiring guide: [`docs/wiring_guide.html`](docs/wiring_guide.html) (do
 | 12 | Countdown lamp | HIGH = on, blinking / PWM supported |
 | 13 | Photo-slot lamp | HIGH = on |
 | 19 / 20 | USB D− / D+ | Host link (native USB) |
+
+## Example firmware & DWIN display
+
+| Folder | Contents |
+|---|---|
+| [`firmware/Booth_Core_S3_Test`](firmware/Booth_Core_S3_Test) | Hardware test: buttons, four lamp channels, PWM, DWIN version read (Serial menu at 115200) |
+| [`firmware/DWIN_Bridge`](firmware/DWIN_Bridge) | USB ↔ DWIN UART2 bridge, used to upload images without an SD card |
+| [`firmware/DWIN_Touch_Logo`](firmware/DWIN_Touch_Logo) | Tap anywhere to toggle the white/black logo (reads touch variable `0x0016`, switches page via `0x0084`) |
+| [`firmware/DWIN_Logo`](firmware/DWIN_Logo) | 480×480 logo images and the packed `32.ICL` |
+
+**Uploading images through the ESP32 (no SD card):**
+
+1. Pack 480×480 images into an `.ICL` file with DWIN's ICL batch generator (CPU: **T5L1**). Image N becomes the background of page N.
+2. Flash `firmware/DWIN_Bridge` to the kit and close the Serial Monitor.
+3. Run (replace `COM4` with the kit's port):
+
+   ```powershell
+   uv run --with pyserial python tools/dwin_upload.py COM4 --check
+   uv run --with pyserial python tools/dwin_upload.py COM4 firmware/DWIN_Logo/32.ICL --page 0
+   ```
+
+   Each 32 KB block takes about 13 s. Writing ID 32 replaces all existing background images on the display.
 
 ## Images
 
@@ -146,8 +169,9 @@ Booth-Core-S3/
 ├── Booth-Core-S3.kicad_pro / _sch / _pcb   # KiCad 10 project
 ├── Booth.kicad_sym, Booth.pretty/          # Custom library (logo)
 ├── docs/                                   # Images, schematic, wiring guide
+├── firmware/                               # Test sketch, DWIN bridge, touch demo, logo
 ├── fab/                                    # Gerber, BOM, pick-and-place
-├── tools/                                  # Design and check scripts
+├── tools/                                  # Design, check and DWIN upload scripts
 ├── PLAN.md                                 # Detailed design notes (Vietnamese)
 ├── DMG48480T040_01WTC.pdf                  # DWIN display datasheet
 └── LICENSE

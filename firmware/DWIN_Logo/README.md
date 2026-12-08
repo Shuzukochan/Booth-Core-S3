@@ -7,7 +7,7 @@
 ## 1. Đóng gói ảnh thành 32.ICL (DGUS ICL Generator, Windows)
 Màn T5L không đọc JPG trực tiếp mà cần file `.ICL` do công cụ của DWIN tạo.
 1. Cài DGUS Tool (bản V7.6 trở lên, tải từ dwin.com.cn, mục Download).
-2. Mở **ICL Generator**, chọn ảnh, giữ quality 90 trở xuống, rồi xuất thành `32.ICL`.
+2. Mở **ICL 批量生成工具** (ICL Generator), chọn thư mục `images`, CPU **T5L1**, JPEG quality 75, bấm 生成 ICL, rồi đổi tên file xuất ra thành `32.ICL`.
    Ảnh thứ N trong file ICL là nền của trang N (trang 0 là trang khởi động).
 
 ## 2. Nạp sketch cầu nối
@@ -20,5 +20,5 @@ uv run --with pyserial python tools/dwin_upload.py COM5 --check
 uv run --with pyserial python tools/dwin_upload.py COM5 32.ICL --page 0
 ```
 - `--check` chỉ đọc version, dùng để thử kết nối.
-- Khoảng 7 giây cho mỗi khối 32 KB. Logo khoảng 40 KB nên mất 2 khối, chưa tới 20 giây.
+- Khoảng 13 giây cho mỗi khối 32 KB. 32.ICL (2 logo, 48 KB) mất 2 khối, khoảng 26 giây.
 - Ghi vào ID 32 sẽ **thay toàn bộ ảnh nền đang có trong màn**, kể cả giao diện demo của nhà sản xuất.
