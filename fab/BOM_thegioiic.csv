@@ -1,26 +1,26 @@
-﻿Ký hiệu;SL trên bo;Giá trị;Tên sản phẩm trên thegioiic (gõ vào ô tìm kiếm);Đơn giá (đ);Tồn kho (24/11/2026);SL nên mua;Ghi chú
-C2,C10;2;100nF 0603;Tụ Gốm 0603 100nF (0.1uF) 50V (Samsung);217;90.650;10;
-C40,C42;2;10nF 0603;Tụ Gốm 0603 10nF 50V (Samsung);217;22.850;10;
-C9;1;10uF 0805;Tụ Gốm 0805 10uF 25V (Samsung);570;23.391;5;Lọc 3V3
-C11;1;10uF 0805 50V;Tụ Gốm 0805 10uF 50V (Samsung);2.280;5.211;3;Trên +12V
-C1;1;100uF 35V;Tụ Hóa 100uF 35V 6.3x12mm Xuyên Lỗ (JWCO);684;3.358;3;Đường kính 6.3 mm, bước chân 2.5 mm
-R2,R13,R40,R42;4;4.7k 0603;Điện Trở 4.7 KOhm 0603 1%;76;5.654;20;
-R8,R20,R22,R24,R26,R41,R43;7;100 0603;Điện Trở 100 Ohm 0603 1%;76;76.486;20;
-R21,R23,R25,R27;4;100k 0603;Điện Trở 100 KOhm 0603 5%;59;5.300;20;Bản 1% chỉ còn 198 con, dùng 5% là đủ
-R12;1;2.7k 0603;Điện Trở 2.7 KOhm 0603 5%;59;11.250;10;Cầu chia DWIN TX → ESP (cùng R13 4.7k)
-D1;1;SMAJ18A (TVS);SMAJ18A (OEM);570;2.641;3;TVS ngõ vào 12V. Footprint SMA
-D8;1;SS54;SS54 SMA Diode Shotky 5A 40V (JD);1.140;4.395;3;Chống cắm ngược, 5A dư dòng (v1.3)
-D2;1;LED 0603;LED Xanh Lá 0603 Dán SMD Trong Suốt (HTGLED);217;26.694;5;Đèn báo nguồn
-D40,D42;2;BZT52C3V3;BZT52C3V3 Diode Zener 3.3V 500mW (OEM);342;2.970;5;Thay PESD5V0S1BA (không có). Kiểm tra vỏ là SOD-123 khi nhận hàng
-F1;1;Polyfuse 2.5A 16V 1812;MF-MSMF250/16 Cầu Chì Tự Phục Hồi 1812 16V 2.5A (Bourns);3.420;2.529;2;Dư dòng cho đèn (v1.3). Bản 2.5A chỉ có 16V – đủ cho nguồn 12V
-Q5,Q6,Q7,Q8;4;AO3400A;AO3400A MOSFET Kênh N 30V 5.7A SOT-23-3 (Alpha & Omega);3.420;2.646;6;
-J1;1;Terminal 5.08 2P (đầu đực hàn bo);2EDGR-5.08-2-R Terminal Block Đầu Đực Hàn PCB 2 Chân Cong 5.08mm 300V 15A;957;9.881;2;J1 = 12V IN
-J1 (đầu cắm);1;Đầu cái 5.08 2P;2EDGK-5.08-2 Terminal Block Đầu Cái Bắt Vít 2 Chân 5.08mm 300V 15A;1.532;13.540;2;
-J4,J7,J8;3;Terminal 3.81 4P (đầu đực hàn bo);LXLYM-15EDGRC-3.81-4 Terminal Block Đầu Đực Hàn PCB 4 Chân Cong 3.81mm 300V 8A;2.528;500;4;DWIN, nút COLOR, nút B&W
-J4,J7,J8 (đầu cắm);3;Đầu cái 3.81 4P;LXLYM-15EDGK-3.81-4 Terminal Block Đầu Cái Bắt Vít 4 Chân 3.81mm 300V 8A;6.894;985;4;
-J9,J10;2;Terminal 3.81 2P (đầu đực hàn bo);LXLYM-15EDGRC-3.81-2 Terminal Block Đầu Đực Hàn PCB 2 Chân Cong 3.81mm 300V 8A;1.264;500;3;LED khe, đèn đếm ngược
-J9,J10 (đầu cắm);2;Đầu cái 3.81 2P;LXLYM-15EDGK-3.81-2 Terminal Block Đầu Cái Bắt Vít 2 Chân 3.81mm 300V 8A;3.447;999;3;
-J2,J3;2;Header cái 1x22 2.54;Hàng Rào Cái Đơn 2.54mm 40 Chân 1 Hàng Cao 11.8mm Xuyên Lỗ;2.622;1.391;3;Cắt lấy 22 chân (cắt hy sinh 1 chân)
+﻿Ký hiệu;SL trên bo;Giá trị;Tên sản phẩm trên thegioiic (gõ vào ô tìm kiếm);Đơn giá (đ);Tồn kho (24/11/2026);SL mua (đủ 5 bo, 1 kit; đã làm tròn theo mức tối thiểu của shop);Ghi chú
+C2,C10;2;100nF 0603;Tụ Gốm 0603 100nF (0.1uF) 50V (Samsung);217;90.650;20;
+C40,C42;2;10nF 0603;Tụ Gốm 0603 10nF 50V (Samsung);217;22.850;20;
+C9;1;10uF 0805;Tụ Gốm 0805 10uF 25V (Samsung);570;23.391;10;Lọc 3V3
+C11;1;10uF 0805 50V;Tụ Gốm 0805 10uF 50V (Samsung);2.280;5.211;6;Trên +12V
+C1;1;100uF 35V;Tụ Hóa 100uF 35V 6.3x12mm Xuyên Lỗ (JWCO);684;3.358;10;Đường kính 6.3 mm, bước chân 2.5 mm
+R2,R13,R40,R42;4;4.7k 0603;Điện Trở 4.7 KOhm 0603 1%;76;5.654;50;
+R8,R20,R22,R24,R26,R41,R43;7;100 0603;Điện Trở 100 Ohm 0603 1%;76;76.486;50;
+R21,R23,R25,R27;4;100k 0603;Điện Trở 100 KOhm 0603 5%;59;5.300;50;Bản 1% chỉ còn 198 con, dùng 5% là đủ
+R12;1;2.7k 0603;Điện Trở 2.7 KOhm 0603 5%;59;11.250;50;Cầu chia DWIN TX → ESP (cùng R13 4.7k)
+D1;1;SMAJ18A (TVS);SMAJ18A (OEM);570;2.641;10;TVS ngõ vào 12V. Footprint SMA
+D8;1;SS54;SS54 SMA Diode Shotky 5A 40V (JD);1.140;4.395;6;Chống cắm ngược, 5A dư dòng (v1.3)
+D2;1;LED 0603;LED Xanh Lá 0603 Dán SMD Trong Suốt (HTGLED);217;26.694;20;Đèn báo nguồn
+D40,D42;2;BZT52C3V3;BZT52C3V3 Diode Zener 3.3V 500mW (OEM);342;2.970;20;Thay PESD5V0S1BA (không có). Kiểm tra vỏ là SOD-123 khi nhận hàng
+F1;1;Polyfuse 2.5A 16V 1812;MF-MSMF250/16 Cầu Chì Tự Phục Hồi 1812 16V 2.5A (Bourns);3.420;2.529;6;Dư dòng cho đèn (v1.3). Bản 2.5A chỉ có 16V – đủ cho nguồn 12V
+Q5,Q6,Q7,Q8;4;AO3400A;AO3400A MOSFET Kênh N 30V 5.7A SOT-23-3 (Alpha & Omega);3.420;2.646;22;
+J1;1;Terminal 5.08 2P (đầu đực hàn bo);2EDGR-5.08-2-R Terminal Block Đầu Đực Hàn PCB 2 Chân Cong 5.08mm 300V 15A;957;9.881;6;J1 = 12V IN
+J1 (đầu cắm);1;Đầu cái 5.08 2P;2EDGK-5.08-2 Terminal Block Đầu Cái Bắt Vít 2 Chân 5.08mm 300V 15A;1.532;13.540;6;
+J4,J7,J8;3;Terminal 3.81 4P (đầu đực hàn bo);LXLYM-15EDGRC-3.81-4 Terminal Block Đầu Đực Hàn PCB 4 Chân Cong 3.81mm 300V 8A;2.528;500;16;DWIN, nút COLOR, nút B&W
+J4,J7,J8 (đầu cắm);3;Đầu cái 3.81 4P;LXLYM-15EDGK-3.81-4 Terminal Block Đầu Cái Bắt Vít 4 Chân 3.81mm 300V 8A;6.894;985;16;
+J9,J10;2;Terminal 3.81 2P (đầu đực hàn bo);LXLYM-15EDGRC-3.81-2 Terminal Block Đầu Đực Hàn PCB 2 Chân Cong 3.81mm 300V 8A;1.264;500;11;LED khe, đèn đếm ngược
+J9,J10 (đầu cắm);2;Đầu cái 3.81 2P;LXLYM-15EDGK-3.81-2 Terminal Block Đầu Cái Bắt Vít 2 Chân 3.81mm 300V 8A;3.447;999;11;
+J2,J3;2;Header cái 1x22 2.54;Hàng Rào Cái Đơn 2.54mm 40 Chân 1 Hàng Cao 11.8mm Xuyên Lỗ;2.622;1.391;11;Cắt lấy 22 chân (cắt hy sinh 1 chân)
 Kit;1;ESP32-S3-DevKitC-1 N16R8;ESP32-S3-DevKitC N16R8 Mạch Phát Triển Wifi Bluetooth (OEM);192.660;282;1;Hàng OEM: đo lại khoảng cách 2 hàng chân (25.4 mm) và thứ tự chân trước khi hàn header
 H1-H4;4;Lỗ M3;(không mua – lỗ trên bo);;;;Tùy chọn: cột đồng M3 để bắt bo vào tủ
-Đèn ngoài;1;XD10-3 12V xanh lá;XD10-3 Đèn Báo 10mm 12V Nối Dây Màu Xanh Lá (OEM, mã IC30677);;;1;Đèn đếm ngược, không hàn lên bo: dây đỏ → J10 chân +, dây còn lại → J10 chân −
+Đèn ngoài;1;XD10-3 12V xanh lá;XD10-3 Đèn Báo 10mm 12V Nối Dây Màu Xanh Lá (OEM, mã IC30677);;;5;Đèn đếm ngược, không hàn lên bo: dây đỏ → J10 chân +, dây còn lại → J10 chân −
